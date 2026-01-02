@@ -1,4 +1,5 @@
-import { api, ENDPOINTS } from './apiClient';
+import { api } from './apiClient';
+import { ENDPOINTS } from '../config/api';
 
 export const authAPI = {
   login: async (credentials) => {

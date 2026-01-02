@@ -9,6 +9,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import SplashScreenComponent from '../screens/SplashScreen';
 import LoginScreen from '../screens/auth/LoginScreen';
 import RegisterScreen from '../screens/auth/RegisterScreen';
+import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import HomeScreen from '../screens/main/HomeScreen';
 import CostumeListScreen from '../screens/main/CostumeListScreen';
 import CostumeDetailScreen from '../screens/main/CostumeDetailScreen';
@@ -102,35 +103,44 @@ const AppNavigator = () => {
   }
 
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {!isAuthenticated ? (
-        // Auth Stack
-        <>
-          <Stack.Screen name="Login" component={LoginScreen} />
-          <Stack.Screen name="Register" component={RegisterScreen} />
-        </>
-      ) : (
-        // Main Stack
-        <>
-          <Stack.Screen name="MainTabs" component={MainTabs} />
-          <Stack.Screen
-            name="CostumeDetail"
-            component={CostumeDetailScreen}
-            options={{
-              headerShown: true,
-              headerTitle: 'Détails du costume',
-              headerStyle: {
-                backgroundColor: '#ffffff',
-                elevation: 0,
-                shadowOpacity: 0,
-              },
-              headerTintColor: '#1e293b',
-              headerBackTitle: 'Retour',
-            }}
-          />
-        </>
-      )}
-    </Stack.Navigator>
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {!isAuthenticated ? (
+          // Auth Stack
+          <>
+            <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen name="Register" component={RegisterScreen} />
+            <Stack.Screen
+              name="ForgotPassword"
+              component={ForgotPasswordScreen}
+              options={{
+                headerShown: false,
+              }}
+            />
+          </>
+        ) : (
+          // Main Stack
+          <>
+            <Stack.Screen name="MainTabs" component={MainTabs} />
+            <Stack.Screen
+              name="CostumeDetail"
+              component={CostumeDetailScreen}
+              options={{
+                headerShown: true,
+                headerTitle: 'Détails du costume',
+                headerStyle: {
+                  backgroundColor: '#ffffff',
+                  elevation: 0,
+                  shadowOpacity: 0,
+                },
+                headerTintColor: '#1e293b',
+                headerBackTitle: 'Retour',
+              }}
+            />
+          </>
+        )}
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 };
 

@@ -16,7 +16,8 @@ import { useQuery } from '@tanstack/react-query';
 import Header from '../../components/layout/Header';
 import CostumeCard from '../../components/ui/CostumeCard';
 import CategoryCard from '../../components/ui/CategoryCard';
-import SkeletonLoader from '../../components/common/Loader';
+import Loader from '../../components/common/Loader';
+import Button from '../../components/common/Button';
 
 // API
 import { costumesAPI } from '../../api/costumes';
@@ -148,7 +149,7 @@ const HomeScreen = () => {
           {isLoading ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} className="pl-6">
               {[1, 2, 3].map((item) => (
-                <SkeletonLoader key={item} type="card" style="mr-4" />
+                <Loader key={item} type="card" style="mr-4" />
               ))}
             </ScrollView>
           ) : (
