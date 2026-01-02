@@ -1,6 +1,6 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { API_CONFIG, ERROR_MESSAGES } from '../config/api';
+import { API_CONFIG, ERROR_MESSAGES, ENDPOINTS } from '../config/api';
 
 const apiClient = axios.create({
   baseURL: API_CONFIG.BASE_URL,
